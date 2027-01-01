@@ -10,6 +10,10 @@ output "ai_gateway_lookup_authentication" {
   description = "Map of authentication values across all ai_gateway_lookup, keyed the same as var.ai_gateway_lookup except keys with no authentication are omitted"
   value       = { for k, v in data.cloudflare_ai_gateway.ai_gateway_lookup : k => v.authentication if v.authentication != null }
 }
+output "ai_gateway_lookup_byok_only" {
+  description = "Map of byok_only values across all ai_gateway_lookup, keyed the same as var.ai_gateway_lookup except keys with no byok_only are omitted"
+  value       = { for k, v in data.cloudflare_ai_gateway.ai_gateway_lookup : k => v.byok_only if v.byok_only != null }
+}
 output "ai_gateway_lookup_cache_invalidate_on_update" {
   description = "Map of cache_invalidate_on_update values across all ai_gateway_lookup, keyed the same as var.ai_gateway_lookup except keys with no cache_invalidate_on_update are omitted"
   value       = { for k, v in data.cloudflare_ai_gateway.ai_gateway_lookup : k => v.cache_invalidate_on_update if v.cache_invalidate_on_update != null }
